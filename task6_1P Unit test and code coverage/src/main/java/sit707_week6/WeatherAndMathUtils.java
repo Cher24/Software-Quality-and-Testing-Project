@@ -6,17 +6,8 @@ public class WeatherAndMathUtils {
 	public static final double CONCERNING_WINDSPEED = 45.0;
 	public static final double CONCERNING_RAINFALL = 4.0;
 
-	/**
-	 * Advises weather alert based on wind-speed and precipitation.
-	 * 
-	 * 
-	 * @param windSpeed
-	 * @param precipitation
-	 * @return
-	 */
 	public static String weatherAdvice(double windSpeed, double precipitation) {
 		if (windSpeed < 0 || precipitation < 0) {
-			// Optional: Keep this condition uncovered for P task.
 			throw new IllegalArgumentException();
 		}
 
@@ -32,12 +23,6 @@ public class WeatherAndMathUtils {
 		return advice;
 	}
 
-	/**
-	 * Calculates if a number is even.
-	 * 
-	 * @param a
-	 * @return
-	 */
 	public static boolean isEven(int a) {
 		if (a % 2 == 0) {
 			return true;
@@ -45,23 +30,41 @@ public class WeatherAndMathUtils {
 		return false;
 	}
 
-	/**
-	 * Calculates if a number is prime.
-	 * 
-	 * @param n
-	 * @return
-	 */
 	public static boolean isPrime(int n) {
-		if (n == 1) {
-			return true;
+		if (n <= 1) {
+			return false;
 		}
-		// Test if n is divisible by any other number down to 2.
-		for (int i = 2; i < n; i++) {
-			if (isEven(n)) {
+		for (int i = 2; i <= Math.sqrt(n); i++) {
+			if (n % i == 0) {
 				return false;
 			}
 		}
-		// Number is prime
 		return true;
+	}
+
+	// === Part B Functions ===
+
+	/**
+	 * Loops from 1 to n and returns the sum of numbers.
+	 */
+	public static int sumNumbersUpTo(int n) {
+		int sum = 0;
+		for (int i = 1; i <= n; i++) {
+			sum += i;
+		}
+		return sum;
+	}
+
+	/**
+	 * Loops from 1 to n and returns count of even numbers.
+	 */
+	public static int countEvenNumbersUpTo(int n) {
+		int count = 0;
+		for (int i = 1; i <= n; i++) {
+			if (isEven(i)) {
+				count++;
+			}
+		}
+		return count;
 	}
 }
