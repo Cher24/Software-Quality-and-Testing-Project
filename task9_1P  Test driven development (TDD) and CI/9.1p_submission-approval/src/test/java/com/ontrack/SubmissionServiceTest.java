@@ -19,10 +19,9 @@ public class SubmissionServiceTest {
     @Test
     public void testApproveSubmissionChangesStatusToGreen() {
         // Call the method to approve the submission with ID "123"
-        service.approveSubmission("123");
-
-        // Intentionally expect the wrong status to force test failure
-        assertEquals("blue", service.getSubmissionStatus("123"));
-        // The actual status after approval is "green", so this will fail
+        service.approveSubmission("123");  // This method doesn’t exist yet (your note)
+        
+        // Verify that after approval, the submission status is "green"
+        assertEquals("green", service.getSubmissionStatus("123"));
     }
 }
