@@ -18,3 +18,4 @@ jobs:
 
     - name: Build with Maven    # Step 3: Run Maven command to build and test the project
       run: mvn -B test           # '-B' means batch mode (no interactive prompts), 'test' runs tests
+      working-directory: ./task9_1P  Test driven development (TDD) and CI/9.1p_submission-approval
