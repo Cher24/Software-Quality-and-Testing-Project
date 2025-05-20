@@ -1,0 +1,20 @@
+name: Java CI  # Name of the GitHub Actions workflow
+
+on: [push]    # Trigger this workflow on every push to the repository
+
+jobs:
+  build:      # Define a job named 'build'
+
+    runs-on: windows-latest  # Use the latest Windows runner environment to run the job
+
+    steps:
+    - uses: actions/checkout@v3  # Step 1: Checkout the repository code so the workflow can access it
+
+    - name: Set up JDK          # Step 2: Set up Java Development Kit
+      uses: actions/setup-java@v3
+      with:
+        java-version: '17'       # Specify Java version 17 to be installed
+        distribution: 'temurin'  # Use the Eclipse Temurin JDK distribution
+
+    - name: Build with Maven    # Step 3: Run Maven command to build and test the project
+      run: mvn -B test           # '-B' means batch mode (no interactive prompts), 'test' runs tests
