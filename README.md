@@ -1,4 +1,4 @@
-# Software Quality and Testing Project
+# Software Quality and Testing Project (13 seperate projects)
 
 A collection of software testing and quality assurance labs covering automated browser testing, unit testing techniques, test standards, code coverage, API integration, and TDD with CI.
 
